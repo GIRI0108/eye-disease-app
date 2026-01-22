@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:900px;margin:auto;">
+  <h2>Vision Test Result</h2>
+
+  <p style="font-size:28px; color:#0072ff;"><strong>Score: {{ score }}%</strong></p>
+  <p><strong>Risk:</strong> {{ risk }}%</p>
+
+  <h3>Insights</h3>
+  <ul>
+    {% for i in insights %}
+      <li>{{ i }}</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Details</h3>
+  <div class="grid">
+    {% for b in breakdown %}
+      <div class="icon-box">
+        <img src="{{ b.image }}" class="preview">
+        <p><b>Your:</b> {{ b.answer or '—' }}</p>
+        <p><b>Correct:</b> {{ b.correct }}</p>
+        <p>{% if b.ok %}✅ Correct{% else %}❌ Incorrect{% endif %}</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div style="margin-top:14px;">
+    <a href="/patient" class="btn">Back to Dashboard</a>
+    <a href="/vision_history" class="btn">View History</a>
+  </div>
+</div>
+{% endblock %}
